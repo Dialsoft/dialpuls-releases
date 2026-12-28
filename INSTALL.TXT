@@ -1,0 +1,101 @@
+DIALPULS  BBS Pulse for The Major BBS v10                 Install Guide v0.1.1
+==============================================================================
+
+Health monitor for the board, the PC and the internet line.
+After Pulse! 1.20 (1993-1996) by Sirius Software, Inc.
+This version by Marc (Dialsoft) and Claude (Anthropic AI).
+
+THIS IS A TEST VERSION.  Put it on a test board first.  It hooks the calls
+between the BBS, its modules and Btrieve; if anything goes wrong, set MONITOR
+to NO, or remove the module (last page of this guide).
+
+WHAT YOU NEED
+- The Major BBS v10 (default folder C:\BBSV10) on Windows 10, 11 or Server.
+- Nothing else.  No runtimes, no activation code.
+- For reports by mail: a mail server that takes mail from this PC.
+
+OPTION A: INSTALLER (easiest)
+1. Shut the BBS down completely.
+2. Double-click DIALPULS-v0.1.1-Setup.exe.
+   Windows may say "Windows protected your PC" because the file is new
+   and unsigned: click "More info", then "Run anyway".
+3. Check the folder (C:\BBSV10) and click Install.  The installer will
+   not continue while the BBS is running.
+4. Add the module to a menu (see below) and start the BBS.
+
+OPTION B: ZIP
+1. Shut the BBS down completely.
+2. Unzip DIALPULS-v0.1.1.zip into C:\BBSV10, keeping folders.
+3. Add the module to a menu (see below) and start the BBS.
+
+ADD IT TO A MENU
+The BBS only loads a module while a Menu Tree page uses it.  Add a module
+page for "BBS Pulse", best on your Sysop menu.  The audit trail shows
+DIALPULS LOADED at startup, and at how many places it watches.
+
+FIRST LOOK
+On the server's console press ALT+P.  SPACE turns the pages, TAB goes back.
+In the BBS open the page as Sysop.  Letters or Left and Right change the page.
+The helper needs some seconds for the first numbers of the PC.
+
+REPORTS BY MAIL
+1. In the BBS: BBS Pulse, page Reports, key 2.  Fill in who gets the mail,
+   the mail server and its user name.  Save.
+2. On the PC: run C:\BBSV10\DIALPULS\DIALPMON.EXE, type the password of that
+   user, click Store.  It is kept encrypted and works on this PC only.
+3. Click "Send a test mail", or press T on the page Reports.
+Reports are also kept in C:\BBSV10\DIALPULS\REPORTS, as web page and PDF.
+
+WHO MAY SEE IT
+VIEWKEY (default SYSOP) opens the pages, CFGKEY (default SYSOP) also allows
+settings and reports.  BBS Pulse tells a lot about your PC: think twice
+before you give the key to others.
+
+WHAT GETS INSTALLED
+In C:\BBSV10 (the BBS only looks for modules here):
+    DIALPULS.DLL   the module
+    DIALPULS.MDF   module definition
+    DIALPULS.MSG   options and text (the BBS builds DIALPULS.MCV from it)
+In C:\BBSV10\DIALPULS:
+    DIALPMON.EXE   the helper: measures, checks, makes and mails reports
+    DIALPULS.TXT   this guide        DIALPULS.RLN  release notes
+    CURL.TXT       license of libcurl, which the helper uses for mail
+    DIALMRG.EXE    carries your edits of DIALPULS.MSG over on an update
+    DIALUNIN.EXE   uninstaller, DIALINST.LOG what Setup did (installer only)
+Created while it runs (in C:\BBSV10\DIALPULS):
+    DIALPULS.CFG   settings          DIALPULS.SET  the same, for the helper
+    DIALPULS.HST   history           DIALPULS.DAY  sizes day by day
+    DIALPULS.PWD   mail password, encrypted
+    DIALPULS.LOG   alerts            REPORTS       saved reports
+
+WHAT GOES OUT TO THE INTERNET
+- Internet check: a connection to 1.1.1.1, 8.8.8.8 or 9.9.9.9 (port 443)
+  every 30 seconds.  Nothing is sent.  Settings NETHOST, NETSECS.
+- Speed test: speed.cloudflare.com, every 6 hours, up to 100 MB down and
+  50 MB up.  Settings SPDDOWN, SPDUP, SPDHRS; 0 turns it off.
+- Mail, only to your own mail server.
+
+IF SOMETHING IS WRONG
+- DIALPULS OLD DIALPULS.MSG in the audit trail: a DIALPULS.MSG from another
+  version is in the BBS folder.  Install the one from this release.
+- "The helper program has not reported yet": a virus scanner may hold
+  DIALPMON.EXE.  Look at its list, and allow the file.
+- No console screen, DIALPULS NO CONSOLE SCREEN in the audit trail: raise
+  MAXSCNS in the BBS options.
+- "counting module calls only" on the page Modules: Btrieve itself could not
+  be hooked.  The numbers of the server's own calls are missing then.
+- The mail does not go: the page Reports tells why at "Last mail".
+
+UNINSTALL
+Settings > Apps > DIALPULS > Uninstall, with the BBS shut down, or delete
+the files listed above.  Remove the menu page.
+
+SOURCES
+Pulse! 1.20 and the Sirius library, source; the Worldgroup server's source
+for its console and main loop; The Major BBS v10 module SDK and Developer's
+Guide; Windows SDK; Adobe PDF Reference; libcurl 8.11.1 (curl.se).
+
+CREDITS
+Pulse! (1993-1996): Robert A. Rose, Sirius Software, Inc.
+BBS Pulse: Marc (Dialsoft) - idea, requirements and testing - and Claude
+(Anthropic AI) - code, builds and tests.
