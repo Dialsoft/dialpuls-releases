@@ -1,4 +1,4 @@
-DIALPULS  BBS Pulse for The Major BBS v10                 Install Guide v0.1.1
+DIALPULS  BBS Pulse for The Major BBS v10                 Install Guide v0.2.0
 ==============================================================================
 
 Health monitor for the board, the PC and the internet line.
@@ -16,7 +16,7 @@ WHAT YOU NEED
 
 OPTION A: INSTALLER (easiest)
 1. Shut the BBS down completely.
-2. Double-click DIALPULS-v0.1.1-Setup.exe.
+2. Double-click DIALPULS-v0.2.0-Setup.exe.
    Windows may say "Windows protected your PC" because the file is new
    and unsigned: click "More info", then "Run anyway".
 3. Check the folder (C:\BBSV10) and click Install.  The installer will
@@ -25,7 +25,7 @@ OPTION A: INSTALLER (easiest)
 
 OPTION B: ZIP
 1. Shut the BBS down completely.
-2. Unzip DIALPULS-v0.1.1.zip into C:\BBSV10, keeping folders.
+2. Unzip DIALPULS-v0.2.0.zip into C:\BBSV10, keeping folders.
 3. Add the module to a menu (see below) and start the BBS.
 
 ADD IT TO A MENU
@@ -45,6 +45,19 @@ REPORTS BY MAIL
    user, click Store.  It is kept encrypted and works on this PC only.
 3. Click "Send a test mail", or press T on the page Reports.
 Reports are also kept in C:\BBSV10\DIALPULS\REPORTS, as web page and PDF.
+
+UPDATES
+Once a day BBS Pulse looks whether a new version is out and tells you.  U on
+the page Reports installs it; the BBS can stay up.  The new version starts
+with the next start of the BBS.  UPDATE=AUTO installs by itself, OFF never
+looks.  To go back: shut the BBS down and copy the files from
+DIALPULS\BACKUP (DIALPULS.DLL, .MDF, .MSG to the BBS folder, the others to
+DIALPULS).
+
+SOUND
+Alerts are heard by callers who are looking at BBS Pulse, if their terminal
+plays sound: DialComm, SyncTERM, or ANSI music.  O switches it.  ALARMPC=YES
+also plays the Windows error sound on the PC itself at a red alert.
 
 WHO MAY SEE IT
 VIEWKEY (default SYSOP) opens the pages, CFGKEY (default SYSOP) also allows
@@ -67,15 +80,20 @@ Created while it runs (in C:\BBSV10\DIALPULS):
     DIALPULS.HST   history           DIALPULS.DAY  sizes day by day
     DIALPULS.PWD   mail password, encrypted
     DIALPULS.LOG   alerts            REPORTS       saved reports
+    DIALPULS.SNU   who wants sound   BACKUP        files before the last update
 
 WHAT GOES OUT TO THE INTERNET
 - Internet check: a connection to 1.1.1.1, 8.8.8.8 or 9.9.9.9 (port 443)
   every 30 seconds.  Nothing is sent.  Settings NETHOST, NETSECS.
 - Speed test: speed.cloudflare.com, every 6 hours, up to 100 MB down and
   50 MB up.  Settings SPDDOWN, SPDUP, SPDHRS; 0 turns it off.
+- Updates: raw.githubusercontent.com and github.com, once a day.  UPDATE=OFF
+  turns it off.
 - Mail, only to your own mail server.
 
 IF SOMETHING IS WRONG
+- The update "could not be replaced": the BBS may not write in its folder,
+  or a virus scanner holds a file.  Install with Setup instead.
 - DIALPULS OLD DIALPULS.MSG in the audit trail: a DIALPULS.MSG from another
   version is in the BBS folder.  Install the one from this release.
 - "The helper program has not reported yet": a virus scanner may hold

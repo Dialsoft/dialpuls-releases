@@ -21,6 +21,14 @@ D=dist/$TAG
 DATE=$(sed -n "s/^## v$VER (\([0-9-]*\)).*/\1/p" RELEASE_NOTES.md 2>/dev/null | head -1)
 DESC=$(sed -n 's/^> //p' RELEASE_NOTES.md 2>/dev/null | head -1 | sed 's/\\/\\\\/g; s/"/\\"/g')
 U="https://github.com/$REPO/releases/download/$TAG"
+# the package BBS Pulse fetches to update itself (from v0.2.0 on)
+UPD=""
+if [ -f "$D/$TAG-Update.zip" ]; then
+  UPD="
+  \"update\": \"$U/$TAG-Update.zip\",
+  \"update_size\": $(wc -c < "$D/$TAG-Update.zip"),
+  \"update_sha256\": \"$(sha256sum "$D/$TAG-Update.zip" | cut -d' ' -f1)\","
+fi
 cat > latest.json <<JSON
 {
   "name": "$MOD",
@@ -31,7 +39,7 @@ cat > latest.json <<JSON
   "setup": "$U/$TAG-Setup.exe",
   "setup_size": $(wc -c < "$D/$TAG-Setup.exe"),
   "zip": "$U/$TAG.zip",
-  "zip_size": $(wc -c < "$D/$TAG.zip"),
+  "zip_size": $(wc -c < "$D/$TAG.zip"),$UPD
   "release": "https://github.com/$REPO/releases/tag/$TAG",
   "notes": "https://raw.githubusercontent.com/$REPO/main/RELEASE_NOTES.md",
   "install": "https://raw.githubusercontent.com/$REPO/main/INSTALL.TXT"

@@ -12,6 +12,7 @@ A module for The Major BBS / Worldgroup **v10**, after Pulse! 1.20 by Sirius Sof
 
 - **DIALPULS-vX.Y.Z-Setup.exe**: double-click installer
 - **DIALPULS-vX.Y.Z.zip**: the same files to copy by hand
+- **DIALPULS-vX.Y.Z-Update.zip**: what BBS Pulse fetches by itself when you press U; you don't need it
 - release notes on the release page
 
 - [Release notes, every version](RELEASE_NOTES.md)
@@ -24,6 +25,8 @@ The pictures show made-up numbers.
 ![Modules](DIALPULS-v0.1-modules.png)
 
 ![Databases](DIALPULS-v0.1-databases.png)
+
+![Updates and sound](DIALPULS-v0.2-update.png)
 
 ![Report by mail](DIALPULS-v0.1-report.png)
 
